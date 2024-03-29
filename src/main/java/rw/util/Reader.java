@@ -1,5 +1,6 @@
 package rw.util;
 
+import javafx.stage.FileChooser;
 import rw.battle.Battle;
 import rw.battle.Maximal;
 import rw.battle.PredaCon;
@@ -10,6 +11,8 @@ import java.io.*;
 
 /**
  * Class to assist reading in battle file
+ * @param - File
+ * @returns - Battle
  *
  * @author Jonathan Hudson
  * @version 1.0
@@ -18,13 +21,14 @@ public final class Reader {
 
     public static Battle loadBattle(File file) {
 
+        //initiating variables
         int rows = 0;
         int colums = 0;
         Battle battle;
         String line;
         String[] split;
 
-        //entity characteristics
+        //initiating entity characteristics
         char symbol;
         String name;
         int healthAmount;
@@ -34,11 +38,14 @@ public final class Reader {
 
 
         try {
+            //intiating a buffered reader and passed a fileReader in the constructor with file in the second constructor
             BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
 
+            //error checking for an empty line
             while ((line = bufferedReader.readLine()) != null){
                 if(line.trim().isEmpty() == false){
                     try {
+                        //getting the rows from the txt file
                         rows = Integer.parseInt(line);
                     } catch (NumberFormatException e) {
                         throw new RuntimeException("The row integer could not be parsed");
@@ -46,9 +53,11 @@ public final class Reader {
                     break;
                 }
             }
+            //error checking for empty line again
             while (( line = bufferedReader.readLine()) != null){
                 if (line.trim().isEmpty() == false) {
                     try {
+                        //getting columns from the txt file
                         colums = Integer.parseInt(line);
                     } catch (NumberFormatException e) {
                         throw new RuntimeException("The column integer could not be parsed");
@@ -56,24 +65,34 @@ public final class Reader {
                     break;
                 }
             }
+            //creating a new Battle object with rows and columns
             battle = new Battle(rows, colums);
+
+            //now reading for entities
             while ((line = bufferedReader.readLine()) != null){
 
+                //checking empty line
                 if (line.trim().isEmpty()) {
                     continue;
                 }
 
+                //split the line in an array
                 split = line.split(",");
+                //first 2 indexes are rows and columns
                 int row1 = Integer.parseInt(split[0]);
                 int column1 = Integer.parseInt(split[1]);
+                //incase its just a row and a column
                 if(split.length == 2){
                     //do nothing because the grid will be null
                 }
                 else if(split.length == 3 && split[2].equals("WALL"))
                 {
+                    //if there is a wall too
                     battle.addEntity(row1,column1, Wall.getWall());
                 }
                 else if(split.length == 7 && split[2].equals("PREDACON")){
+
+                    //if the entity is a predacon
                     symbol = split[3].charAt(0);
                     name = split[4];
                     healthAmount = Integer.parseInt(split[5]);
@@ -83,6 +102,7 @@ public final class Reader {
 
                 }
                 else if(split.length == 8 && split[2].equals("MAXIMAL")){
+                    //if the entity is a Maximal
                     symbol = split[3].charAt(0);
                     name = split[4];
                     healthAmount = Integer.parseInt(split[5]);
@@ -95,6 +115,7 @@ public final class Reader {
 
             }
 
+            //return the Battle
             return battle;
 
 
@@ -105,6 +126,10 @@ public final class Reader {
             throw new RuntimeException("Error reading file: " + file, e);
         }
 
+
+    }
+    public static File chooseFile(){
+        FileChooser fileChooser = new FileChooser();
 
     }
 }

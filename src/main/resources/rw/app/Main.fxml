@@ -1,14 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.paint.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
 
-<VBox prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"  fx:controller="rw.app.MainController">
+<VBox prefHeight="680.0" prefWidth="954.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="rw.app.MainController">
   <children>
     <MenuBar VBox.vgrow="NEVER">
       <menus>
@@ -18,7 +30,7 @@
             <MenuItem mnemonicParsing="false" text="Open…" />
             <Menu mnemonicParsing="false" text="Open Recent" />
             <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Close" />
+            <MenuItem mnemonicParsing="false" text="Load" />
             <MenuItem mnemonicParsing="false" text="Save" />
             <MenuItem mnemonicParsing="false" text="Save As…" />
             <MenuItem mnemonicParsing="false" text="Revert" />
@@ -44,7 +56,7 @@
         </Menu>
         <Menu mnemonicParsing="false" text="Help">
           <items>
-            <MenuItem mnemonicParsing="false" text="About MyHelloApp" />
+            <MenuItem mnemonicParsing="false" text="About RWMapEditor" />
           </items>
         </Menu>
       </menus>
@@ -53,14 +65,53 @@
       <items>
         <AnchorPane>
           <children>
-            <Label alignment="CENTER" layoutX="14.0" layoutY="14.0" minWidth="60.0" prefWidth="-1.0" style="&#10;" text="Master" textAlignment="CENTER" wrapText="false">
+            <Label alignment="CENTER" layoutX="14.0" layoutY="14.0" minWidth="60.0" prefWidth="-1.0" style="&#10;" text="Battle" textAlignment="CENTER" wrapText="false">
               <font>
                 <Font size="18.0" fx:id="x1" />
               </font>
               <textFill>
-                <Color blue="0.624" green="0.624" red="0.624" fx:id="x2" />
+                <Color red="0.624" green="0.624" blue="0.624" fx:id="x2" />
               </textFill>
             </Label>
+                  <Label layoutX="28.0" layoutY="56.0" text="Rows">
+                     <font>
+                        <Font size="14.0" />
+                     </font></Label>
+                  <Label layoutX="17.0" layoutY="93.0" text="Columns">
+                     <font>
+                        <Font size="14.0" />
+                     </font></Label>
+                  <Label layoutX="16.0" layoutY="164.0" opacity="0.5" text="PredaCon">
+                     <font>
+                        <Font size="14.0" />
+                     </font></Label>
+                  <Label layoutX="16.0" layoutY="342.0" opacity="0.5" text="Maximal">
+                     <font>
+                        <Font size="14.0" />
+                     </font></Label>
+                  <Label layoutX="30.0" layoutY="194.0" text="Symbol" />
+                  <Label layoutX="30.0" layoutY="226.0" text="Name" />
+                  <Label layoutX="30.0" layoutY="259.0" text="Health" />
+                  <Label layoutX="25.0" layoutY="292.0" text="Weapon" />
+                  <Label layoutX="30.0" layoutY="381.0" text="Symbol" />
+                  <Label layoutX="30.0" layoutY="416.0" text="Name" />
+                  <Label layoutX="30.0" layoutY="450.0" text="Health" />
+                  <Label layoutX="30.0" layoutY="482.0" text="Weapon" />
+                  <RadioButton layoutX="98.0" layoutY="166.0" mnemonicParsing="false" />
+                  <RadioButton layoutX="98.0" layoutY="344.0" mnemonicParsing="false" />
+                  <TextField layoutX="81.0" layoutY="53.0" />
+                  <TextField layoutX="81.0" layoutY="90.0" />
+                  <TextField layoutX="81.0" layoutY="190.0" />
+                  <TextField layoutX="81.0" layoutY="222.0" />
+                  <TextField layoutX="81.0" layoutY="255.0" />
+                  <TextField layoutX="81.0" layoutY="377.0" />
+                  <TextField layoutX="81.0" layoutY="412.0" />
+                  <TextField layoutX="81.0" layoutY="446.0" />
+                  <TextField layoutX="81.0" layoutY="478.0" />
+                  <TextField layoutX="81.0" layoutY="512.0" />
+                  <Label layoutX="30.0" layoutY="516.0" text="Armor" />
+                  <Button layoutX="80.0" layoutY="130.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="149.0" text="Create New Battle" textAlignment="CENTER" />
+                  <ChoiceBox layoutX="80.0" layoutY="288.0" prefWidth="150.0" />
           </children>
         </AnchorPane>
         <ScrollPane prefHeight="-1.0" prefWidth="-1.0">
@@ -75,6 +126,7 @@
         <AnchorPane>
           <children>
             <Label alignment="CENTER" font="$x1" layoutX="14.0" layoutY="14.0" style="&#10;" text="Details" textAlignment="CENTER" textFill="$x2" wrapText="false" />
+                  <TextArea layoutX="14.0" layoutY="41.0" prefHeight="200.0" prefWidth="200.0" />
           </children>
         </AnchorPane>
       </items>
@@ -86,7 +138,7 @@
             <Font size="11.0" fx:id="x3" />
           </font>
           <textFill>
-            <Color blue="0.625" green="0.625" red="0.625" fx:id="x4" />
+            <Color red="0.625" green="0.625" blue="0.625" fx:id="x4" />
           </textFill>
         </Label>
         <Pane prefHeight="-1.0" prefWidth="-1.0" HBox.hgrow="ALWAYS" />

@@ -128,8 +128,22 @@ public final class Reader {
 
 
     }
+    /**
+     * this function uses a FileChooser to return a file to a function in Main Controller
+     * @return File object
+     */
+
     public static File chooseFile(){
+
+        //initiated a file chooser object
         FileChooser fileChooser = new FileChooser();
+        //set the title for the window
+        fileChooser.setTitle("Load file");
+        //can only select files ending in .txt
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files", "*.txt"));
+        //return a file selected through openDialogue, if no file selected return null
+        return fileChooser.showOpenDialog(null);
 
     }
+
 }

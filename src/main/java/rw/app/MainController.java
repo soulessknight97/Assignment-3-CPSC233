@@ -33,6 +33,9 @@ public class MainController {
     @FXML
     private GridPane gridPane;
 
+    @FXML
+    private Label leftStatusOutput;
+
     /**
      * Set up the window state
      */
@@ -108,52 +111,72 @@ public class MainController {
      *  */
     @FXML
     public void createNewBattleButton() {
-        int rows = Integer.parseInt(rowTextField.getText());
-        int cols = Integer.parseInt(columnTextField.getText());
 
-        // Initialize gridPane if it has not already been initialized
-        if (gridPane == null) {
-            gridPane = new GridPane();
-        } else {
-            gridPane.getChildren().clear(); // Clear any existing content in the grid
-        }
-
-        // Define the size for each TextField
-        double textFieldSize = 30.0; // Or any other value that fits your design
-
-        // Create the cells including the border
-        for (int i = 0; i < rows + 2; i++) {
-            for (int j = 0; j < cols + 2; j++) {
-                TextField textField = new TextField();
-
-                if (i == 0 || j == 0 || i == rows + 1 || j == cols + 1) {
-                    textField.setText("#"); // Border
-                } else {
-                    textField.setText("."); // Inside
-                }
-
-                textField.setPrefWidth(textFieldSize);
-                textField.setPrefHeight(textFieldSize);
-                textField.setAlignment(Pos.CENTER); // Center text
-
-                // Style the text fields if needed (for border visibility etc.)
-                //textField.setStyle("-fx-border-color: black; -fx-border-width: 1;");
-
-                GridPane.setConstraints(textField, j, i);
-                gridPane.getChildren().add(textField);
+        try {
+            int rows = 0;
+            try {
+                rows = Integer.parseInt(rowTextField.getText());
+            } catch (NumberFormatException e) {
+               leftStatusOutput.setText("please enter a valid integer for a row");
             }
-        }
+            int cols = 0;
+            try {
+                cols = Integer.parseInt(columnTextField.getText());
+            } catch (NumberFormatException e) {
+                leftStatusOutput.setText("please enter a valid integer for a column");
+            }
 
-        // Configure row/column constraints if you want equal sizing
-        for (int i = 0; i < cols + 2; i++) {
-            gridPane.getColumnConstraints().add(new ColumnConstraints(textFieldSize));
-        }
-        for (int i = 0; i < rows + 2; i++) {
-            gridPane.getRowConstraints().add(new RowConstraints(textFieldSize));
-        }
+            // Initialize gridPane if it has not already been initialized
+            if (gridPane == null) {
+                gridPane = new GridPane();
+            } else {
+                gridPane.getChildren().clear(); // Clear any existing content in the grid
+            }
 
-        showAnchorPane.getChildren().clear();
-        showAnchorPane.getChildren().add(gridPane);
+            // Define the size for each TextField
+            double textFieldSize = 30.0; // Or any other value that fits your design
+
+            // Create the cells including the border
+            for (int i = 0; i < rows + 2; i++) {
+                for (int j = 0; j < cols + 2; j++) {
+                    TextField textField = new TextField();
+
+                    if (i == 0 || j == 0 || i == rows + 1 || j == cols + 1) {
+                        textField.setText("#"); // Border
+                    } else {
+                        textField.setText("."); // Inside
+                    }
+
+                    textField.setPrefWidth(textFieldSize);
+                    textField.setPrefHeight(textFieldSize);
+                    textField.setAlignment(Pos.CENTER); // Center text
+
+                    // Style the text fields if needed (for border visibility etc.)
+                    //textField.setStyle("-fx-border-color: black; -fx-border-width: 1;");
+
+                    GridPane.setConstraints(textField, j, i);
+                    gridPane.getChildren().add(textField);
+                }
+            }
+
+            // Configure row/column constraints if you want equal sizing
+            for (int i = 0; i < cols + 2; i++) {
+                gridPane.getColumnConstraints().add(new ColumnConstraints(textFieldSize));
+            }
+            for (int i = 0; i < rows + 2; i++) {
+                gridPane.getRowConstraints().add(new RowConstraints(textFieldSize));
+            }
+
+            showAnchorPane.getChildren().clear();
+            showAnchorPane.getChildren().add(gridPane);
+
+            leftStatusOutput.setText("Grid created.");
+
+        } catch (NumberFormatException e) {
+            leftStatusOutput.setText("Rows and columns must be integers");
+        }catch (Exception e){
+            leftStatusOutput.setText("Error: " + e.getMessage());
+        }
     }
 
 

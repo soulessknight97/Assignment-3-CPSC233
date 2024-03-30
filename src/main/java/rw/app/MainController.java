@@ -10,6 +10,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
+import javafx.scene.paint.Color;
 import rw.battle.Battle;
 import rw.util.Reader;
 import rw.util.Writer;
@@ -117,13 +118,17 @@ public class MainController {
             try {
                 rows = Integer.parseInt(rowTextField.getText());
             } catch (NumberFormatException e) {
+               leftStatusOutput.setTextFill(Color.RED);
                leftStatusOutput.setText("please enter a valid integer for a row");
+               return;
             }
             int cols = 0;
             try {
                 cols = Integer.parseInt(columnTextField.getText());
             } catch (NumberFormatException e) {
+                leftStatusOutput.setTextFill(Color.RED);
                 leftStatusOutput.setText("please enter a valid integer for a column");
+                return;
             }
 
             // Initialize gridPane if it has not already been initialized
@@ -151,8 +156,6 @@ public class MainController {
                     textField.setPrefHeight(textFieldSize);
                     textField.setAlignment(Pos.CENTER); // Center text
 
-                    // Style the text fields if needed (for border visibility etc.)
-                    //textField.setStyle("-fx-border-color: black; -fx-border-width: 1;");
 
                     GridPane.setConstraints(textField, j, i);
                     gridPane.getChildren().add(textField);
@@ -170,7 +173,8 @@ public class MainController {
             showAnchorPane.getChildren().clear();
             showAnchorPane.getChildren().add(gridPane);
 
-            leftStatusOutput.setText("Grid created.");
+            leftStatusOutput.setTextFill(Color.GREEN);
+            leftStatusOutput.setText("Grid created!");
 
         } catch (NumberFormatException e) {
             leftStatusOutput.setText("Rows and columns must be integers");

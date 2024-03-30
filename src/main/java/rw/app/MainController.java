@@ -36,6 +36,8 @@ public class MainController {
 
     @FXML
     private Label leftStatusOutput;
+    @FXML
+    private Label rightStatusOutput;
 
     /**
      * Set up the window state
@@ -100,21 +102,34 @@ public class MainController {
     @FXML
     public void aboutButton(){
 
+        //initiating an alert with type information
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        //setting the title
         alert.setTitle("About");
+        //setting the message as in the instructions
         alert.setHeaderText("Message");
+        //setting the information
         alert.setContentText(" Author: Jonathan Hudson \n Student: Hamza Ata \n Email: hamza.ata@ucalgary.ca \n Version: v1.0 \n This is a Battle editor for PredaCons versus Maximals");
+        //making the alert show up and wait until ok is clicked
         alert.showAndWait();
 
     }
     /**
      *  this function creates a new Battle using the rowTextField and columnTextField and createNewBattle Button
+     *  it also uses leftStatusOutput to do error checking
+     *
      *  */
     @FXML
     public void createNewBattleButton() {
 
+        //initiating variables
+        int rows = 0;
+        int cols = 0;
+
+        //adding everything in a try catch block for error checking
         try {
-            int rows = 0;
+
+            //here i tried parsing the row Int and display any error in LeftStatusOutput in Red color
             try {
                 rows = Integer.parseInt(rowTextField.getText());
             } catch (NumberFormatException e) {
@@ -122,7 +137,7 @@ public class MainController {
                leftStatusOutput.setText("please enter a valid integer for a row");
                return;
             }
-            int cols = 0;
+            //here i tried parsing the column Int and display any error in LeftStatusOutput in Red color
             try {
                 cols = Integer.parseInt(columnTextField.getText());
             } catch (NumberFormatException e) {
@@ -135,44 +150,52 @@ public class MainController {
             if (gridPane == null) {
                 gridPane = new GridPane();
             } else {
-                gridPane.getChildren().clear(); // Clear any existing content in the grid
+                // Clear any existing content in the grid
+                gridPane.getChildren().clear();
             }
 
-            // Define the size for each TextField
-            double textFieldSize = 30.0; // Or any other value that fits your design
+            // Setting the size of each text field as 30.0
+            double textFieldSize = 30.0;
 
-            // Create the cells including the border
-            for (int i = 0; i < rows + 2; i++) {
-                for (int j = 0; j < cols + 2; j++) {
+            // Create the text Field boxes and inserting "#" or "."
+            for (int outer = 0; outer < rows + 2; outer++) {
+                for (int inner = 0; inner < cols + 2; inner++) {
                     TextField textField = new TextField();
 
-                    if (i == 0 || j == 0 || i == rows + 1 || j == cols + 1) {
-                        textField.setText("#"); // Border
+                    if (outer == 0 || inner == 0 || outer == rows + 1 || inner == cols + 1) {
+                        // Set border
+                        textField.setText("#");
                     } else {
-                        textField.setText("."); // Inside
+                        // Inside the grid
+                        textField.setText(".");
                     }
 
+                    //putting the width and height of the textField as textFieldSize
                     textField.setPrefWidth(textFieldSize);
                     textField.setPrefHeight(textFieldSize);
-                    textField.setAlignment(Pos.CENTER); // Center text
 
+                    // Center text
+                    textField.setAlignment(Pos.CENTER);
 
-                    GridPane.setConstraints(textField, j, i);
+                    //use GridPane to place the textField node
+                    GridPane.setConstraints(textField, inner, outer);
                     gridPane.getChildren().add(textField);
                 }
             }
 
             // Configure row/column constraints if you want equal sizing
-            for (int i = 0; i < cols + 2; i++) {
-                gridPane.getColumnConstraints().add(new ColumnConstraints(textFieldSize));
-            }
             for (int i = 0; i < rows + 2; i++) {
                 gridPane.getRowConstraints().add(new RowConstraints(textFieldSize));
             }
+            for (int i = 0; i < cols + 2; i++) {
+                gridPane.getColumnConstraints().add(new ColumnConstraints(textFieldSize));
+            }
 
+            //clear and add Gridpane to the AnchorPane showAnchorPane
             showAnchorPane.getChildren().clear();
             showAnchorPane.getChildren().add(gridPane);
 
+            //Once Grid created successfully show a success message through LeftStatusOutput
             leftStatusOutput.setTextFill(Color.GREEN);
             leftStatusOutput.setText("Grid created!");
 

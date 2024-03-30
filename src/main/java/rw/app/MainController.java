@@ -2,7 +2,14 @@ package rw.app;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.RowConstraints;
 import rw.battle.Battle;
 import rw.util.Reader;
 import rw.util.Writer;
@@ -13,6 +20,18 @@ public class MainController {
 
     //Store the data of editor
     private Battle battle;
+
+    @FXML
+    private TextField rowTextField;
+
+    @FXML
+    private TextField columnTextField;
+
+    @FXML
+    private AnchorPane showAnchorPane;
+
+    @FXML
+    private GridPane gridPane;
 
     /**
      * Set up the window state
@@ -64,12 +83,16 @@ public class MainController {
 
         }
     }
-
+    /**
+     *  this button is used to exit the GUI
+     *  */
     @FXML
     public void QuitButton(){
         Platform.exit();
     }
-
+    /**
+     *  this function is used to display an alert pop up with information about the RobotWars
+     *  */
     @FXML
     public void aboutButton(){
 
@@ -80,5 +103,60 @@ public class MainController {
         alert.showAndWait();
 
     }
+    /**
+     *  this function creates a new Battle using the rowTextField and columnTextField and createNewBattle Button
+     *  */
+    @FXML
+    public void createNewBattleButton() {
+        int rows = Integer.parseInt(rowTextField.getText());
+        int cols = Integer.parseInt(columnTextField.getText());
+
+        // Initialize gridPane if it has not already been initialized
+        if (gridPane == null) {
+            gridPane = new GridPane();
+        } else {
+            gridPane.getChildren().clear(); // Clear any existing content in the grid
+        }
+
+        // Define the size for each TextField
+        double textFieldSize = 30.0; // Or any other value that fits your design
+
+        // Create the cells including the border
+        for (int i = 0; i < rows + 2; i++) {
+            for (int j = 0; j < cols + 2; j++) {
+                TextField textField = new TextField();
+
+                if (i == 0 || j == 0 || i == rows + 1 || j == cols + 1) {
+                    textField.setText("#"); // Border
+                } else {
+                    textField.setText("."); // Inside
+                }
+
+                textField.setPrefWidth(textFieldSize);
+                textField.setPrefHeight(textFieldSize);
+                textField.setAlignment(Pos.CENTER); // Center text
+
+                // Style the text fields if needed (for border visibility etc.)
+                //textField.setStyle("-fx-border-color: black; -fx-border-width: 1;");
+
+                GridPane.setConstraints(textField, j, i);
+                gridPane.getChildren().add(textField);
+            }
+        }
+
+        // Configure row/column constraints if you want equal sizing
+        for (int i = 0; i < cols + 2; i++) {
+            gridPane.getColumnConstraints().add(new ColumnConstraints(textFieldSize));
+        }
+        for (int i = 0; i < rows + 2; i++) {
+            gridPane.getRowConstraints().add(new RowConstraints(textFieldSize));
+        }
+
+        showAnchorPane.getChildren().clear();
+        showAnchorPane.getChildren().add(gridPane);
+    }
+
+
+
 
 }

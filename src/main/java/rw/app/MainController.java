@@ -1,6 +1,8 @@
 package rw.app;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import rw.battle.Battle;
 import rw.util.Reader;
 import rw.util.Writer;
@@ -61,6 +63,22 @@ public class MainController {
             }
 
         }
+    }
+
+    @FXML
+    public void QuitButton(){
+        Platform.exit();
+    }
+
+    @FXML
+    public void aboutButton(){
+
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("About");
+        alert.setHeaderText("Message");
+        alert.setContentText("Author: Jonathan Hudson \n Student: Hamza Ata \n Email: hamza.ata@ucalgary.ca \n Version: v1.0 \n This is a Battle editor for PredaCons versus Maximals");
+        alert.showAndWait();
+
     }
 
 }

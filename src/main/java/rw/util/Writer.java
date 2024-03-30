@@ -14,28 +14,38 @@ public class Writer {
      * */
     public static void saveBattle(Battle battle, File file){
 
+        //initiating an entity object
         Entity entity;
 
         try {
+            //initiating a fileWriter object and passing the parameter to its constructor
             FileWriter fileWriter = new FileWriter(file);
+            //writing rows and columns to the first 2 lines
             fileWriter.write(battle.getRows() + "\n");
             fileWriter.write(battle.getColumns() + "\n");
 
             for(int outter = 0 ; outter < battle.getRows() ; outter++){
                 for (int inner = 0 ; inner < battle.getColumns() ; inner++){
+                    //using a nested loop
+                    //to get entity at a certain location on the grid
                     entity = battle.getEntity(outter, inner);
+                    //if null then continue
                     if(entity == null){
                         continue;
                     }
                     else if(entity instanceof Wall){
+                        //if instance of Wall then print row, column, Wall
                         fileWriter.write(outter + "," + inner + ",WALL" + "\n");
                     }
                     else if(entity instanceof PredaCon){
+                        //if predaCon print predaCon details
                         PredaCon predaCon = (PredaCon) entity;
                         fileWriter.write(outter + "," + inner + "," + "PREDACON" + "," + predaCon.getSymbol() + "," + predaCon.getName() + "," + predaCon.getHealth() + "," + predaCon.getWeaponType().name().charAt(0) + "\n" );
 
                     }
                     else if(entity instanceof Maximal){
+
+                        //if Maximal print maximal details
                         Maximal maximal = (Maximal) entity;
                         fileWriter.write(outter + "," + inner + "," + "MAXIMAL" + "," + maximal.getSymbol() + "," + maximal.getName() + "," + maximal.getHealth() + "," + maximal.weaponStrength() + "," + maximal.armorStrength() + "\n");
                     }

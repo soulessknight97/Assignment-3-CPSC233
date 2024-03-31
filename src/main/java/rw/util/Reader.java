@@ -79,8 +79,18 @@ public final class Reader {
                 //split the line in an array
                 split = line.split(",");
                 //first 2 indexes are rows and columns
-                int row1 = Integer.parseInt(split[0]);
-                int column1 = Integer.parseInt(split[1]);
+                int row1 = 0;
+                try {
+                    row1 = Integer.parseInt(split[0]);
+                } catch (NumberFormatException e) {
+                    throw new RuntimeException(e);
+                }
+                int column1 = 0;
+                try {
+                    column1 = Integer.parseInt(split[1]);
+                } catch (NumberFormatException e) {
+                    throw new RuntimeException(e);
+                }
                 //incase its just a row and a column
                 if(split.length == 2){
                     //do nothing because the grid will be null
@@ -93,23 +103,31 @@ public final class Reader {
                 else if(split.length == 7 && split[2].equals("PREDACON")){
 
                     //if the entity is a predacon
-                    symbol = split[3].charAt(0);
-                    name = split[4];
-                    healthAmount = Integer.parseInt(split[5]);
-                    WeaponType weaponType = WeaponType.getWeaponType(split[6].charAt(0));
-                    PredaCon predaCon  = new PredaCon(symbol,name,healthAmount,weaponType);
-                    battle.addEntity(row1,column1, predaCon);
+                    try {
+                        symbol = split[3].charAt(0);
+                        name = split[4];
+                        healthAmount = Integer.parseInt(split[5]);
+                        WeaponType weaponType = WeaponType.getWeaponType(split[6].charAt(0));
+                        PredaCon predaCon  = new PredaCon(symbol,name,healthAmount,weaponType);
+                        battle.addEntity(row1,column1, predaCon);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e.getMessage());
+                    }
 
                 }
                 else if(split.length == 8 && split[2].equals("MAXIMAL")){
                     //if the entity is a Maximal
-                    symbol = split[3].charAt(0);
-                    name = split[4];
-                    healthAmount = Integer.parseInt(split[5]);
-                    attackStrength = Integer.parseInt(split[6]);
-                    armorStrength = Integer.parseInt(split[7]);
-                    Maximal maximal = new Maximal(symbol,name,healthAmount, attackStrength,armorStrength);
-                    battle.addEntity(row1,column1, maximal);
+                    try {
+                        symbol = split[3].charAt(0);
+                        name = split[4];
+                        healthAmount = Integer.parseInt(split[5]);
+                        attackStrength = Integer.parseInt(split[6]);
+                        armorStrength = Integer.parseInt(split[7]);
+                        Maximal maximal = new Maximal(symbol,name,healthAmount, attackStrength,armorStrength);
+                        battle.addEntity(row1,column1, maximal);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e.getMessage());
+                    }
 
                 }
 

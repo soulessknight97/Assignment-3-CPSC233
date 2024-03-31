@@ -18,7 +18,7 @@ public class Writer {
         Entity entity;
 
         try {
-            //initiating a fileWriter object and passing the parameter to its constructor
+            //initiating a fileWriter object and passing the parameter File to its constructor
             FileWriter fileWriter = new FileWriter(file);
             //writing rows and columns to the first 2 lines
             fileWriter.write(battle.getRows() + "\n");
@@ -52,6 +52,8 @@ public class Writer {
                 }
             }
 
+            fileWriter.close();
+
         } catch (IOException e) {
             throw new RuntimeException("There was an error saving file " + e);
         }
@@ -71,6 +73,6 @@ public class Writer {
         //can only select files ending in .txt
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files", "*.txt"));
         //return a file selected through openDialogue, if no file selected return null
-        return fileChooser.showOpenDialog(null);
+        return fileChooser.showSaveDialog(null);
     }
 }

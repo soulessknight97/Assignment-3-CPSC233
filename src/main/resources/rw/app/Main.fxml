@@ -28,8 +28,8 @@
                 <Menu mnemonicParsing="false" text="File">
                     <items>
                         <MenuItem mnemonicParsing="false" onAction="#loadFile" text="Load" />
-                        <MenuItem mnemonicParsing="false" onAction="#SaveFile" text="Save" />
-                        <MenuItem mnemonicParsing="false" text="Save As…" />
+                        <MenuItem mnemonicParsing="false" onAction="#saveToExistingFile" text="Save" />
+                        <MenuItem mnemonicParsing="false" onAction="#SaveFile" text="Save As…" />
                         <MenuItem mnemonicParsing="false" onAction="#QuitButton" text="Quit" />
                     </items>
                 </Menu>

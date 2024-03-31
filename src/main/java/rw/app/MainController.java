@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
@@ -23,6 +24,7 @@ public class MainController {
 
     //Store the data of editor
     private Battle battle;
+    private File loadedFile;
 
     @FXML
     private TextField rowTextField;
@@ -73,6 +75,9 @@ public class MainController {
     private TextArea detailsTextArea;
 
 
+
+
+
     /**
      * Set up the window state
      */
@@ -87,7 +92,7 @@ public class MainController {
             //this method converts the ENUM type to a String (e.g. weaponType.Claws -> "Claws")
             @Override
             public String toString(WeaponType weaponType) {
-                return weaponType.name();
+                return weaponType.name() + "(" + weaponType.getWeaponStrength() + ")";
             }
 
             //This method to convert the string back to an ENUM value
@@ -124,6 +129,8 @@ public class MainController {
             try {
                 //calling the loadBattle function in the reader class
                 battle = Reader.loadBattle(file);
+                loadBattleInGUI();
+                loadedFile = file;
             } catch (Exception e) {
 
                 throw new RuntimeException("Error while loading file", e);
@@ -131,6 +138,87 @@ public class MainController {
         }
 
     }
+
+    private void loadBattleInGUI() {
+
+        try {
+            gridPane.getChildren().clear(); // Clear any existing content in the grid
+            gridPane.getRowConstraints().clear(); // Clear any row constraints
+            gridPane.getColumnConstraints().clear(); // Clear any column constraints
+            //set the textField Size
+            double textFieldSize = 30.0;
+
+            int row = battle.getRows();
+            int col = battle.getColumns();
+
+            for(int outter = 0 ; outter < row + 2 ; outter++){
+                for (int inner = 0; inner < col + 2; inner++){
+                    TextField textField = new TextField();
+
+                    if(outter == 0 || inner == 0 || outter == row + 1 || inner == col + 1){
+                        textField.setText("#");
+                    }
+                    else{
+                        int adjustedRow = outter - 1;
+                        int adjustedCol = inner - 1;
+                        Entity entity = battle.getEntity(adjustedRow, adjustedCol);
+                        if(entity instanceof Wall){
+                            textField.setText(String.valueOf(entity.getSymbol()));
+                        }
+                        else if (entity instanceof PredaCon) {
+                            textField.setText(String.valueOf((char)entity.getSymbol()));
+                        }
+                        else if (entity instanceof Maximal){
+                            textField.setText(String.valueOf((char)entity.getSymbol()));
+                        }
+                        else {
+                            textField.setText(".");
+                        }
+                    }
+                    //setting the width and height
+                    textField.setPrefWidth(textFieldSize);
+                    textField.setPrefHeight(textFieldSize);
+
+                    //setting position alignment
+                    textField.setAlignment(Pos.CENTER);
+
+
+                    //setting an event handler for the mouse click because I need this to be dynamically handle this
+                    //during runtime each text field has been set the event handler except the "#".
+                    //Please see clickGridCell for more details
+                    textField.setOnMouseClicked(this::clickGridCell);
+                    textField.setOnMouseEntered(this::showDetails);
+
+                    // Add TextField to the GridPane
+                    gridPane.add(textField, inner, outter);
+
+                }
+            }
+            // Configure row/column constraints if you want equal sizing
+            for (int i = 0; i < col + 2; i++) {
+                gridPane.getColumnConstraints().add(new ColumnConstraints(textFieldSize));
+            }
+            for (int i = 0; i < row + 2; i++) {
+                gridPane.getRowConstraints().add(new RowConstraints(textFieldSize));
+            }
+
+            // Add GridPane to the AnchorPane
+            showAnchorPane.getChildren().clear();
+            showAnchorPane.getChildren().add(gridPane);
+
+            // Added some additional error handling for legtStatusOutput
+            leftStatusOutput.setTextFill(Color.GREEN);
+            leftStatusOutput.setText("Grid created successfully.");
+
+            rightStatusOutput.setTextFill(Color.BLACK);
+            rightStatusOutput.setText("Battle is currently ON");
+        } catch (Exception e) {
+            leftStatusOutput.setTextFill(Color.RED);
+            leftStatusOutput.setText("There is an exception cannot load file " + e.getMessage());
+        }
+
+    }
+
     /**
      *  this function gets the file from the chooseSavedFile function in the writer
      *  and saves the file in the saveBattle in the writer
@@ -151,6 +239,26 @@ public class MainController {
 
         }
     }
+
+    @FXML
+    public void saveToExistingFile(){
+
+        if(loadedFile != null){
+            try {
+                //calling saveBattle in Writer class
+                Writer.saveBattle(battle,loadedFile);
+                leftStatusOutput.setTextFill(Color.GREEN);
+                leftStatusOutput.setText("Saved progress to existing file.");
+            } catch (Exception e) {
+                leftStatusOutput.setTextFill(Color.RED);
+                leftStatusOutput.setText("Error saving to existing file, Please use 'Save As' option to save to a new text file");
+            }
+
+        } else {
+            SaveFile();
+        }
+    }
+
     /**
      *  this button is used to exit the GUI
      *  */
@@ -184,8 +292,6 @@ public class MainController {
     @FXML
     public void createNewBattleButton() {
         try {
-
-            String symbol;
 
 
             //initializing variable for rows and columns and getting text from the textFields
@@ -225,7 +331,14 @@ public class MainController {
                     //during runtime each text field has been set the event handler except the "#".
                     //Please see clickGridCell for more details
                     textField.setOnMouseClicked(this::clickGridCell);
+                    //this event handler is so that when the deleteEntity radio button is selected I want to be able to
+                    //right-click and delete the entity off the grid as well. There's no really use of it but since Johnathan
+                    //used it in the video i though i could implement it as well
+                    textField.setOnMouseClicked(this::deleteUsingRightClick);
+                    //this event handler is also super important as when i hover over a particular text box
+                    //this takes care of viewing the details in the details textArea
                     textField.setOnMouseEntered(this::showDetails);
+
 
                     // Add TextField to the GridPane
                     gridPane.add(textField, inner, outer);
@@ -257,6 +370,35 @@ public class MainController {
         }
     }
 
+    private void deleteUsingRightClick(MouseEvent event) {
+
+       if (event.getButton() == MouseButton.SECONDARY){
+            TextField source = (TextField) event.getSource();
+            int column = GridPane.getColumnIndex(source);
+            int row = GridPane.getRowIndex(source);
+
+            //adjust indexes for borders
+            int adjustRow = row - 1;
+            int adjustColumn = column - 1;
+
+
+            //we adjust grid because we want to make sure when we click a certain textfield its within the Battle Grid,
+            //and it excludes the borders "#"
+            if (adjustRow >= 0 && adjustRow < battle.getRows() && adjustColumn >= 0 && adjustColumn < battle.getColumns()) {
+
+                    // Set the TextField back to "."
+                    source.setText(".");
+                    // Call the deleteEntity function in the Battle class
+                    battle.deleteEntity(adjustRow, adjustColumn);
+
+                    // Display a success message on the left status output
+                    leftStatusOutput.setTextFill(Color.GREEN);
+                    leftStatusOutput.setText("Deleted entity successfully.");
+
+            }
+        }
+    }
+
     private void showDetails(MouseEvent event) {
 
         //initializing textfield, row and column
@@ -268,18 +410,25 @@ public class MainController {
         int adjustRow = row - 1;
         int adjustColumn = column - 1;
 
+        //incase you are hovering over border which is not a wall entity
         if(source.getText().equals("#")){
             detailsTextArea.setText("This is a WALL\nSymbol '#'");
         }
         else if(adjustRow >= 0 && adjustRow < battle.getRows() && adjustColumn >=0 && adjustColumn < battle.getColumns()){
+            //initiating an entity
             Entity entity = battle.getEntity(adjustRow, adjustColumn);
+
+            //if entity is not null
             if(entity != null){
 
+                //checking whether its a wall entity
                 if(entity instanceof Wall){
                     detailsTextArea.setText("This is a Wall \n Symbol: " + entity.getSymbol());
                 }
                 else if (entity instanceof PredaCon)
                 {
+                    //checking whether its a PredaCon entity and entering details I tried using the toString Method here
+                    //but there were no "\n" so implemented the thing myself
                     detailsTextArea.setText("PredaCon Name: " + ((PredaCon) entity).getName() + "\n" +
                             "Symbol: " + entity.getSymbol() + "\n" +
                             "Health: " + ((PredaCon) entity).getHealth() + "\n" +
@@ -287,6 +436,8 @@ public class MainController {
                             "Weapon Strength: " + ((PredaCon) entity).weaponStrength());
                 }
                 else if (entity instanceof Maximal){
+                    //checking whether its a Maximal entity and entering details I tried using the toString Method here
+                    //but there were no "\n" so implemented the thing myself
                     detailsTextArea.setText( "Maximal Name: " + ((Maximal) entity).getName() + "\n" +
                             "Symbol: " + entity.getSymbol() + "\n" +
                             "Health: " + ((Maximal) entity).getHealth() + "\n" +
@@ -296,10 +447,12 @@ public class MainController {
                 }
             }
             else {
+
                 detailsTextArea.setText("This field has no entity currently \nnull");
             }
 
         }else {
+            //outside of the Grid
             detailsTextArea.setText("This is outside of battle grid");
         }
 

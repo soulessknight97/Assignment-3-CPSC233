@@ -12,9 +12,7 @@ import javafx.scene.layout.RowConstraints;
 import javafx.scene.paint.Color;
 import javafx.scene.text.TextBoundsType;
 import javafx.util.StringConverter;
-import rw.battle.Battle;
-import rw.battle.Maximal;
-import rw.battle.PredaCon;
+import rw.battle.*;
 import rw.enums.WeaponType;
 import rw.util.Reader;
 import rw.util.Writer;
@@ -70,6 +68,9 @@ public class MainController {
 
     @FXML
     private RadioButton deleteEntity;
+
+    @FXML
+    private TextArea detailsTextArea;
 
 
     /**
@@ -186,6 +187,7 @@ public class MainController {
 
             String symbol;
 
+
             //initializing variable for rows and columns and getting text from the textFields
             int rows = Integer.parseInt(rowTextField.getText());
             int cols = Integer.parseInt(columnTextField.getText());
@@ -223,7 +225,7 @@ public class MainController {
                     //during runtime each text field has been set the event handler except the "#".
                     //Please see clickGridCell for more details
                     textField.setOnMouseClicked(this::clickGridCell);
-                    //textField.setOnMouseClicked(this::deleteEntity);
+                    textField.setOnMouseEntered(this::showDetails);
 
                     // Add TextField to the GridPane
                     gridPane.add(textField, inner, outer);
@@ -249,6 +251,55 @@ public class MainController {
             leftStatusOutput.setTextFill(Color.RED);
             leftStatusOutput.setText("Rows and columns must be integers.");
         }
+    }
+
+    private void showDetails(MouseEvent event) {
+
+        //initializing textfield, row and column
+        TextField source= (TextField) event.getSource();
+        int column = GridPane.getColumnIndex(source);
+        int row = GridPane.getRowIndex(source);
+
+        //adjust indexes for borders
+        int adjustRow = row - 1;
+        int adjustColumn = column - 1;
+
+        if(source.getText().equals("#")){
+            detailsTextArea.setText("This is a WALL\nSymbol '#'");
+        }
+        else if(adjustRow >= 0 && adjustRow < battle.getRows() && adjustColumn >=0 && adjustColumn < battle.getColumns()){
+            Entity entity = battle.getEntity(adjustRow, adjustColumn);
+            if(entity != null){
+
+                if(entity instanceof Wall){
+                    detailsTextArea.setText("This is a Wall \n Symbol: " + entity.getSymbol());
+                }
+                else if (entity instanceof PredaCon)
+                {
+                    detailsTextArea.setText("PredaCon Name: " + ((PredaCon) entity).getName() + "\n" +
+                            "Symbol: " + entity.getSymbol() + "\n" +
+                            "Health: " + ((PredaCon) entity).getHealth() + "\n" +
+                            "Weapon Type: " + ((PredaCon) entity).getWeaponType()+ "\n" +
+                            "Weapon Strength: " + ((PredaCon) entity).weaponStrength());
+                }
+                else if (entity instanceof Maximal){
+                    detailsTextArea.setText( "Maximal Name: " + ((Maximal) entity).getName() + "\n" +
+                            "Symbol: " + entity.getSymbol() + "\n" +
+                            "Health: " + ((Maximal) entity).getHealth() + "\n" +
+                            "Weapon Strength: " + ((Maximal) entity).weaponStrength() + "\n" +
+                            "Armor: " + ((Maximal)entity).armorStrength());
+
+                }
+            }
+            else {
+                detailsTextArea.setText("This field has no entity currently \nnull");
+            }
+
+        }else {
+            detailsTextArea.setText("This is outside of battle grid");
+        }
+
+
     }
 
 

@@ -45,4 +45,5 @@ public abstract class Entity {
      */
     public abstract boolean canBeAttacked();
 
+
 }

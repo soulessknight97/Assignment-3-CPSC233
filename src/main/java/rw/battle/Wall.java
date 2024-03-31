@@ -52,4 +52,7 @@ public final class Wall extends Entity {
     public final boolean canBeAttacked() {
         return false;
     }
+
+
+
 }

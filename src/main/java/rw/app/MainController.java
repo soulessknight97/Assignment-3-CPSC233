@@ -93,8 +93,7 @@ public class MainController {
         predaConRadioButton.setToggleGroup(toggleGroup);
         maximalRadioButton.setToggleGroup(toggleGroup); // Make sure the ID here matches the FXML
 
-        // If you want to set up an initial grid, you can call createNewBattleGrid here
-        // createNewBattleGrid(defaultRows, defaultCols); // Call this with default values
+
     }
 
     /**
@@ -173,6 +172,7 @@ public class MainController {
     @FXML
     public void createNewBattleButton() {
         try {
+
             int rows = Integer.parseInt(rowTextField.getText());
             int cols = Integer.parseInt(columnTextField.getText());
             battle = new Battle(rows, cols); // Initialize the battle model
@@ -184,13 +184,22 @@ public class MainController {
 
             double textFieldSize = 30.0;
             // Create the grid with TextFields and set the event handler
-            for (int outer = 0; outer < rows; outer++) {
-                for (int inner = 0; inner < cols; inner++) {
-                    TextField textField = new TextField(".");
+            for (int outer = 0; outer < rows + 2 ; outer++) {
+                for (int inner = 0; inner < cols + 2; inner++) {
+                    TextField textField = new TextField();
+                    if(outer == 0 || inner == 0 || outer == rows + 1 || inner == cols + 1){
+                        textField.setText("#");
+                    }
+                    else {
+                        textField.setText(".");
+                    }
                     textField.setPrefWidth(textFieldSize);
                     textField.setPrefHeight(textFieldSize);
                     textField.setAlignment(Pos.CENTER);
-                    textField.setOnMouseClicked(this::clickGridCell); // Set the click handler for each TextField
+                    // Set the click handler for each TextField
+                    //if(!textField.getText().equals("#")){
+                        textField.setOnMouseClicked(this::clickGridCell);
+                    //}
                     gridPane.add(textField, inner, outer); // Add TextField to the GridPane
                 }
             }
@@ -217,23 +226,32 @@ public class MainController {
 
     @FXML
     private void clickGridCell(MouseEvent event) {
+
         TextField source= (TextField) event.getSource();
         int column = GridPane.getColumnIndex(source);
         int row = GridPane.getRowIndex(source);
 
-        // Check which RadioButton is selected and add the corresponding entity
-        if (predaConRadioButton.isSelected()) {
-            // ... Create a PredaCon and update the grid
-            WeaponType weaponType = predaConChoiceBox.getSelectionModel().getSelectedItem();
-            PredaCon predaCon = new PredaCon(PredaConSymbol.getText().charAt(0), PredaConName.getText(), Integer.parseInt(PredaConHealth.getText()), weaponType);
-            battle.addEntity(row, column, predaCon);
-            source.setText(String.valueOf(PredaConSymbol.getText().charAt(0)));
+        //adjust index for borders
+        int adjustRow = row - 1;
+        int adjustColumn = column - 1;
 
-        } else if (maximalRadioButton.isSelected()) { // Make sure the ID matches the FXML
-            // ... Create a Maximal and update the grid
-            Maximal maximal = new Maximal(maximalSymbol.getText().charAt(0), maximalName.getText(), Integer.parseInt(maximalHealth.getText()), Integer.parseInt(maximalWeapon.getText()), Integer.parseInt(maximalArmor.getText()));
-            battle.addEntity(row,column,maximal);
-            source.setText(String.valueOf(maximalSymbol.getText().charAt(0)));
+
+        //we adjust grid because we want to make sure when we click a certain textfield its within the Battle Grid
+        //and it excludes the borders "#"
+        if(adjustRow >= 0 && adjustRow < battle.getRows() && adjustColumn >=0 && adjustColumn < battle.getColumns()){// Check which RadioButton is selected and add the corresponding entity
+            if (predaConRadioButton.isSelected()) {
+                // Create a PredaCon and update the grid
+                WeaponType weaponType = predaConChoiceBox.getSelectionModel().getSelectedItem();
+                PredaCon predaCon = new PredaCon(PredaConSymbol.getText().charAt(0), PredaConName.getText(), Integer.parseInt(PredaConHealth.getText()), weaponType);
+                battle.addEntity(adjustRow, adjustColumn, predaCon);
+                source.setText(String.valueOf(PredaConSymbol.getText().charAt(0)));
+
+            } else if (maximalRadioButton.isSelected()) { // Make sure the ID matches the FXML
+                // Create a Maximal and update the grid
+                Maximal maximal = new Maximal(maximalSymbol.getText().charAt(0), maximalName.getText(), Integer.parseInt(maximalHealth.getText()), Integer.parseInt(maximalWeapon.getText()), Integer.parseInt(maximalArmor.getText()));
+                battle.addEntity(adjustRow, adjustColumn, maximal);
+                source.setText(String.valueOf(maximalSymbol.getText().charAt(0)));
+            }
         }
     }
 

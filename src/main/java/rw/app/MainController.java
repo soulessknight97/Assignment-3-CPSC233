@@ -247,6 +247,10 @@ public class MainController {
             // Added some additional error handling for legtStatusOutput
             leftStatusOutput.setTextFill(Color.GREEN);
             leftStatusOutput.setText("Grid created successfully.");
+
+            rightStatusOutput.setTextFill(Color.BLACK);
+            rightStatusOutput.setText("Battle is currently ON");
+
         } catch (NumberFormatException e) {
             leftStatusOutput.setTextFill(Color.RED);
             leftStatusOutput.setText("Rows and columns must be integers.");
@@ -341,6 +345,9 @@ public class MainController {
                         PredaCon predaCon = new PredaCon(PredaConSymbol.getText().charAt(0), PredaConName.getText(), Integer.parseInt(PredaConHealth.getText()), weaponType);
                         battle.addEntity(adjustRow, adjustColumn, predaCon);
                         source.setText(String.valueOf(PredaConSymbol.getText().charAt(0)));
+                        //success message on the left
+                        leftStatusOutput.setTextFill(Color.GREEN);
+                        leftStatusOutput.setText("Added a new PredaCon");
 
                     } else if (maximalRadioButton.isSelected()) {
 
@@ -348,6 +355,9 @@ public class MainController {
                         Maximal maximal = new Maximal(maximalSymbol.getText().charAt(0), maximalName.getText(), Integer.parseInt(maximalHealth.getText()), Integer.parseInt(maximalWeapon.getText()), Integer.parseInt(maximalArmor.getText()));
                         battle.addEntity(adjustRow, adjustColumn, maximal);
                         source.setText(String.valueOf(maximalSymbol.getText().charAt(0)));
+                        //success message on the left
+                        leftStatusOutput.setTextFill(Color.GREEN);
+                        leftStatusOutput.setText("Added a new Maximal");
                     }
                 }
             } catch (NumberFormatException e) {

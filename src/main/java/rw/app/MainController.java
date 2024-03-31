@@ -68,6 +68,9 @@ public class MainController {
     @FXML
     private TextField maximalArmor;
 
+    @FXML
+    private RadioButton deleteEntity;
+
 
     /**
      * Set up the window state
@@ -99,6 +102,7 @@ public class MainController {
         ToggleGroup toggleGroup = new ToggleGroup();
         predaConRadioButton.setToggleGroup(toggleGroup);
         maximalRadioButton.setToggleGroup(toggleGroup);
+        deleteEntity.setToggleGroup(toggleGroup);
 
 
     }
@@ -219,6 +223,7 @@ public class MainController {
                     //during runtime each text field has been set the event handler except the "#".
                     //Please see clickGridCell for more details
                     textField.setOnMouseClicked(this::clickGridCell);
+                    //textField.setOnMouseClicked(this::deleteEntity);
 
                     // Add TextField to the GridPane
                     gridPane.add(textField, inner, outer);
@@ -246,6 +251,7 @@ public class MainController {
         }
     }
 
+
     @FXML
     private void clickGridCell(MouseEvent event) {
 
@@ -263,20 +269,35 @@ public class MainController {
         //and it excludes the borders "#"
         if(adjustRow >= 0 && adjustRow < battle.getRows() && adjustColumn >=0 && adjustColumn < battle.getColumns()){
             try {
-                // Check which RadioButton is selected and add the corresponding entity from predaCon or maximal
-                if (predaConRadioButton.isSelected()) {
-                    // Create a PredaCon and update the grid
-                    WeaponType weaponType = predaConChoiceBox.getSelectionModel().getSelectedItem();
-                    PredaCon predaCon = new PredaCon(PredaConSymbol.getText().charAt(0), PredaConName.getText(), Integer.parseInt(PredaConHealth.getText()), weaponType);
-                    battle.addEntity(adjustRow, adjustColumn, predaCon);
-                    source.setText(String.valueOf(PredaConSymbol.getText().charAt(0)));
+                //checking if delete Entity radioButton is selected
+                if(deleteEntity.isSelected()){
 
-                } else if (maximalRadioButton.isSelected()) {
+                    //set the textField back to "."
+                    source.setText(".");
+                    //calling the deleteEntity function in Battle class
+                    battle.deleteEntity(adjustRow, adjustColumn);
 
-                    // Create a Maximal and update the grid
-                    Maximal maximal = new Maximal(maximalSymbol.getText().charAt(0), maximalName.getText(), Integer.parseInt(maximalHealth.getText()), Integer.parseInt(maximalWeapon.getText()), Integer.parseInt(maximalArmor.getText()));
-                    battle.addEntity(adjustRow, adjustColumn, maximal);
-                    source.setText(String.valueOf(maximalSymbol.getText().charAt(0)));
+                    //success message on the left
+                    leftStatusOutput.setTextFill(Color.GREEN);
+                    leftStatusOutput.setText("Deleted Entity Successfully.");
+                }
+                else{
+
+                    // Check which RadioButton is selected and add the corresponding entity from predaCon or maximal
+                    if (predaConRadioButton.isSelected()) {
+                        // Create a PredaCon and update the grid
+                        WeaponType weaponType = predaConChoiceBox.getSelectionModel().getSelectedItem();
+                        PredaCon predaCon = new PredaCon(PredaConSymbol.getText().charAt(0), PredaConName.getText(), Integer.parseInt(PredaConHealth.getText()), weaponType);
+                        battle.addEntity(adjustRow, adjustColumn, predaCon);
+                        source.setText(String.valueOf(PredaConSymbol.getText().charAt(0)));
+
+                    } else if (maximalRadioButton.isSelected()) {
+
+                        // Create a Maximal and update the grid
+                        Maximal maximal = new Maximal(maximalSymbol.getText().charAt(0), maximalName.getText(), Integer.parseInt(maximalHealth.getText()), Integer.parseInt(maximalWeapon.getText()), Integer.parseInt(maximalArmor.getText()));
+                        battle.addEntity(adjustRow, adjustColumn, maximal);
+                        source.setText(String.valueOf(maximalSymbol.getText().charAt(0)));
+                    }
                 }
             } catch (NumberFormatException e) {
                 leftStatusOutput.setTextFill(Color.RED);
@@ -288,6 +309,8 @@ public class MainController {
             }
         }
     }
+
+
 
 
 }

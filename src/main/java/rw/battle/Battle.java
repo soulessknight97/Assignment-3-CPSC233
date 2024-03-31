@@ -443,6 +443,14 @@ public class Battle {
         ACTIVE, INACTIVE
     }
 
+    /**
+     * added additional functionality for deleting an entity*/
+    public void deleteEntity(int row, int column){
+        if(row >= 0 && row < battle.length && column >= 0 && column < battle.length){
+            battle[row][column] = null;
+        }
+    }
+
 }
 
 

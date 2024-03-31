@@ -180,6 +180,8 @@ public class MainController {
     public void createNewBattleButton() {
         try {
 
+            String symbol;
+
             //initializing variable for rows and columns and getting text from the textFields
             int rows = Integer.parseInt(rowTextField.getText());
             int cols = Integer.parseInt(columnTextField.getText());
@@ -211,6 +213,7 @@ public class MainController {
 
                     //setting position alignment
                     textField.setAlignment(Pos.CENTER);
+
 
                     //setting an event handler for the mouse click because I need this to be dynamically handle this
                     //during runtime each text field has been set the event handler except the "#".
@@ -259,20 +262,29 @@ public class MainController {
         //we adjust grid because we want to make sure when we click a certain textfield its within the Battle Grid,
         //and it excludes the borders "#"
         if(adjustRow >= 0 && adjustRow < battle.getRows() && adjustColumn >=0 && adjustColumn < battle.getColumns()){
-            // Check which RadioButton is selected and add the corresponding entity from predaCon or maximal
-            if (predaConRadioButton.isSelected()) {
-                // Create a PredaCon and update the grid
-                WeaponType weaponType = predaConChoiceBox.getSelectionModel().getSelectedItem();
-                PredaCon predaCon = new PredaCon(PredaConSymbol.getText().charAt(0), PredaConName.getText(), Integer.parseInt(PredaConHealth.getText()), weaponType);
-                battle.addEntity(adjustRow, adjustColumn, predaCon);
-                source.setText(String.valueOf(PredaConSymbol.getText().charAt(0)));
+            try {
+                // Check which RadioButton is selected and add the corresponding entity from predaCon or maximal
+                if (predaConRadioButton.isSelected()) {
+                    // Create a PredaCon and update the grid
+                    WeaponType weaponType = predaConChoiceBox.getSelectionModel().getSelectedItem();
+                    PredaCon predaCon = new PredaCon(PredaConSymbol.getText().charAt(0), PredaConName.getText(), Integer.parseInt(PredaConHealth.getText()), weaponType);
+                    battle.addEntity(adjustRow, adjustColumn, predaCon);
+                    source.setText(String.valueOf(PredaConSymbol.getText().charAt(0)));
 
-            } else if (maximalRadioButton.isSelected()) {
+                } else if (maximalRadioButton.isSelected()) {
 
-                // Create a Maximal and update the grid
-                Maximal maximal = new Maximal(maximalSymbol.getText().charAt(0), maximalName.getText(), Integer.parseInt(maximalHealth.getText()), Integer.parseInt(maximalWeapon.getText()), Integer.parseInt(maximalArmor.getText()));
-                battle.addEntity(adjustRow, adjustColumn, maximal);
-                source.setText(String.valueOf(maximalSymbol.getText().charAt(0)));
+                    // Create a Maximal and update the grid
+                    Maximal maximal = new Maximal(maximalSymbol.getText().charAt(0), maximalName.getText(), Integer.parseInt(maximalHealth.getText()), Integer.parseInt(maximalWeapon.getText()), Integer.parseInt(maximalArmor.getText()));
+                    battle.addEntity(adjustRow, adjustColumn, maximal);
+                    source.setText(String.valueOf(maximalSymbol.getText().charAt(0)));
+                }
+            } catch (NumberFormatException e) {
+                leftStatusOutput.setTextFill(Color.RED);
+                leftStatusOutput.setText("Invalid data for one or more entries");
+
+            }catch (Exception e){
+                leftStatusOutput.setTextFill(Color.RED);
+                leftStatusOutput.setText("Invalid data for one or more entries");
             }
         }
     }

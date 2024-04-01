@@ -399,6 +399,11 @@ public class MainController {
 //        }
 //    }
 
+    /**
+     * This function is a function that is called as an event handler in createNewBattle
+     * The Purpose of this is when I hover over a certain textField in the grid with an entity
+     * this will display the information about that entity in the textArea under details section
+     * */
     private void showDetails(MouseEvent event) {
 
         //initializing textfield, row and column
@@ -460,6 +465,11 @@ public class MainController {
     }
 
 
+    /**
+     * This Function is an event handler and is called in the createNewBattle function
+     * the purpose of this function is to enable the textfields that are generated when we click create new battle
+     * to be able to add a PredaCon or Maximal using the mouse click dynamically
+     * */
     @FXML
     private void clickGridCell(MouseEvent event) {
 

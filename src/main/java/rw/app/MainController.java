@@ -331,10 +331,10 @@ public class MainController {
                     //during runtime each text field has been set the event handler except the "#".
                     //Please see clickGridCell for more details
                     textField.setOnMouseClicked(this::clickGridCell);
-                    //this event handler is so that when the deleteEntity radio button is selected I want to be able to
-                    //right-click and delete the entity off the grid as well. There's no really use of it but since Johnathan
-                    //used it in the video i though i could implement it as well
-                    textField.setOnMouseClicked(this::deleteUsingRightClick);
+//                    this event handler is so that when the deleteEntity radio button is selected I want to be able to
+//                    right-click and delete the entity off the grid as well. There's no really use of it but since Johnathan
+//                    used it in the video i though i could implement it as well
+//                     textField.setOnMouseClicked(this::deleteUsingRightClick);
                     //this event handler is also super important as when i hover over a particular text box
                     //this takes care of viewing the details in the details textArea
                     textField.setOnMouseEntered(this::showDetails);
@@ -370,39 +370,39 @@ public class MainController {
         }
     }
 
-    private void deleteUsingRightClick(MouseEvent event) {
-
-       if (event.getButton() == MouseButton.SECONDARY){
-            TextField source = (TextField) event.getSource();
-            int column = GridPane.getColumnIndex(source);
-            int row = GridPane.getRowIndex(source);
-
-            //adjust indexes for borders
-            int adjustRow = row - 1;
-            int adjustColumn = column - 1;
-
-
-            //we adjust grid because we want to make sure when we click a certain textfield its within the Battle Grid,
-            //and it excludes the borders "#"
-            if (adjustRow >= 0 && adjustRow < battle.getRows() && adjustColumn >= 0 && adjustColumn < battle.getColumns()) {
-
-                    // Set the TextField back to "."
-                    source.setText(".");
-                    // Call the deleteEntity function in the Battle class
-                    battle.deleteEntity(adjustRow, adjustColumn);
-
-                    // Display a success message on the left status output
-                    leftStatusOutput.setTextFill(Color.GREEN);
-                    leftStatusOutput.setText("Deleted entity successfully.");
-
-            }
-        }
-    }
+//    private void deleteUsingRightClick(MouseEvent event) {
+//
+//       if (event.getButton() == MouseButton.SECONDARY){
+//            TextField source = (TextField) event.getSource();
+//            int column = GridPane.getColumnIndex(source);
+//            int row = GridPane.getRowIndex(source);
+//
+//            //adjust indexes for borders
+//            int adjustRow = row - 1;
+//            int adjustColumn = column - 1;
+//
+//
+//            //we adjust grid because we want to make sure when we click a certain textfield its within the Battle Grid,
+//            //and it excludes the borders "#"
+//            if (adjustRow >= 0 && adjustRow < battle.getRows() && adjustColumn >= 0 && adjustColumn < battle.getColumns()) {
+//
+//                    // Set the TextField back to "."
+//                    source.setText(".");
+//                    // Call the deleteEntity function in the Battle class
+//                    battle.deleteEntity(adjustRow, adjustColumn);
+//
+//                    // Display a success message on the left status output
+//                    leftStatusOutput.setTextFill(Color.GREEN);
+//                    leftStatusOutput.setText("Deleted entity successfully.");
+//
+//            }
+//        }
+//    }
 
     private void showDetails(MouseEvent event) {
 
         //initializing textfield, row and column
-        TextField source= (TextField) event.getSource();
+        TextField source = (TextField) event.getSource();
         int column = GridPane.getColumnIndex(source);
         int row = GridPane.getRowIndex(source);
 
@@ -464,7 +464,7 @@ public class MainController {
     private void clickGridCell(MouseEvent event) {
 
         //initializing textfield, row and column
-        TextField source= (TextField) event.getSource();
+        TextField source = (TextField) event.getSource();
         int column = GridPane.getColumnIndex(source);
         int row = GridPane.getRowIndex(source);
 

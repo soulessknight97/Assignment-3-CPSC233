@@ -23,6 +23,7 @@ import java.io.File;
 public class MainController {
 
     //Store the data of editor
+    //Here contains all GUI fields.
     private Battle battle;
     private File loadedFile;
 
@@ -75,9 +76,6 @@ public class MainController {
     private TextArea detailsTextArea;
 
 
-
-
-
     /**
      * Set up the window state
      */
@@ -120,7 +118,6 @@ public class MainController {
     @FXML
     public void loadFile(){
 
-
         //calling the chooseFile in Reader class
         File file = Reader.chooseFile();
 
@@ -152,27 +149,35 @@ public class MainController {
             //set the textField Size
             double textFieldSize = 30.0;
 
+            //getting rows and columns
             int row = battle.getRows();
             int col = battle.getColumns();
 
+            //using a nested loop to create text fields dynamically in a grid pane
             for(int outter = 0 ; outter < row + 2 ; outter++){
                 for (int inner = 0; inner < col + 2; inner++){
                     TextField textField = new TextField();
 
+                    //setting walls outside the grid size
                     if(outter == 0 || inner == 0 || outter == row + 1 || inner == col + 1){
                         textField.setText("#");
                     }
                     else{
+                        //adjusting one because of the walls
                         int adjustedRow = outter - 1;
                         int adjustedCol = inner - 1;
+                        //getting entity in the pos
                         Entity entity = battle.getEntity(adjustedRow, adjustedCol);
+                        //if entity is a wall
                         if(entity instanceof Wall){
                             textField.setText(String.valueOf(entity.getSymbol()));
                         }
                         else if (entity instanceof PredaCon) {
+                            //if entity is a PredaCon
                             textField.setText(String.valueOf((char)entity.getSymbol()));
                         }
                         else if (entity instanceof Maximal){
+                            //if entity is a maximal
                             textField.setText(String.valueOf((char)entity.getSymbol()));
                         }
                         else {
@@ -191,6 +196,8 @@ public class MainController {
                     //during runtime each text field has been set the event handler except the "#".
                     //Please see clickGridCell for more details
                     textField.setOnMouseClicked(this::clickGridCell);
+                    //this event handler is also super important as when i hover over a particular text box
+                    //this takes care of viewing the details in the details textArea
                     textField.setOnMouseEntered(this::showDetails);
 
                     // Add TextField to the GridPane
@@ -336,10 +343,7 @@ public class MainController {
                     //during runtime each text field has been set the event handler except the "#".
                     //Please see clickGridCell for more details
                     textField.setOnMouseClicked(this::clickGridCell);
-//                    this event handler is so that when the deleteEntity radio button is selected I want to be able to
-//                    right-click and delete the entity off the grid as well. There's no really use of it but since Johnathan
-//                    used it in the video i though i could implement it as well
-//                     textField.setOnMouseClicked(this::deleteUsingRightClick);
+
                     //this event handler is also super important as when i hover over a particular text box
                     //this takes care of viewing the details in the details textArea
                     textField.setOnMouseEntered(this::showDetails);
@@ -375,34 +379,6 @@ public class MainController {
         }
     }
 
-//    private void deleteUsingRightClick(MouseEvent event) {
-//
-//       if (event.getButton() == MouseButton.SECONDARY){
-//            TextField source = (TextField) event.getSource();
-//            int column = GridPane.getColumnIndex(source);
-//            int row = GridPane.getRowIndex(source);
-//
-//            //adjust indexes for borders
-//            int adjustRow = row - 1;
-//            int adjustColumn = column - 1;
-//
-//
-//            //we adjust grid because we want to make sure when we click a certain textfield its within the Battle Grid,
-//            //and it excludes the borders "#"
-//            if (adjustRow >= 0 && adjustRow < battle.getRows() && adjustColumn >= 0 && adjustColumn < battle.getColumns()) {
-//
-//                    // Set the TextField back to "."
-//                    source.setText(".");
-//                    // Call the deleteEntity function in the Battle class
-//                    battle.deleteEntity(adjustRow, adjustColumn);
-//
-//                    // Display a success message on the left status output
-//                    leftStatusOutput.setTextFill(Color.GREEN);
-//                    leftStatusOutput.setText("Deleted entity successfully.");
-//
-//            }
-//        }
-//    }
 
     /**
      * This function is a function that is called as an event handler in createNewBattle

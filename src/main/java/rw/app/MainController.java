@@ -139,6 +139,10 @@ public class MainController {
 
     }
 
+    /**
+     * This function is very similar to create new Battle but it uses the load button to load a battle from
+     * a text file
+     * */
     private void loadBattleInGUI() {
 
         try {
@@ -206,10 +210,11 @@ public class MainController {
             showAnchorPane.getChildren().clear();
             showAnchorPane.getChildren().add(gridPane);
 
-            // Added some additional error handling for legtStatusOutput
+            // Added some additional error handling for leftStatusOutput
             leftStatusOutput.setTextFill(Color.GREEN);
             leftStatusOutput.setText("Grid created successfully.");
 
+            //assigned right status output once new battle is created or loaded
             rightStatusOutput.setTextFill(Color.BLACK);
             rightStatusOutput.setText("Battle is currently ON");
         } catch (Exception e) {
@@ -279,7 +284,7 @@ public class MainController {
         //setting the message as in the instructions
         alert.setHeaderText("Message");
         //setting the information
-        alert.setContentText(" Author: Jonathan Hudson \n Student: Hamza Ata \n Email: hamza.ata@ucalgary.ca \n Version: v1.0 \n This is a Battle editor for PredaCons versus Maximals");
+        alert.setContentText(" Author: Jonathan Hudson \n Student: Hamza Ata \n Email: hamza.ata@ucalgary.ca \n Tutorial 14 \n Version: v1.0 \n This is a Battle editor for PredaCons versus Maximals");
         //making the alert show up and wait until ok is clicked
         alert.showAndWait();
 

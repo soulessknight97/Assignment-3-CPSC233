@@ -21,6 +21,12 @@ I executed this in myprojectname\target\classes folder after building my project
 Your --module-path will be different than mine. I downloaded the latest JavaFX sdk from https://gluonhq.com/products/javafx/ for Windows (my OS) and installed it.
 Then I used the location of installation "C:\Program Files\Java\javafx-sdk-21.0.1\lib" to run my program.
 
+## run using the CPSC233W24A3.jar file
+
+open command prompt from the folder that contains the .jar file and use:
+java --module-path "C:\Program Files\Java\javafx-sdk-21.0.1\lib" --add-modules javafx.controls,javafx.fxml -jar CPSC233W24A3.jar
+
+
 ## Running through IDE
 
 You can also run the application using an IDE such as intelliJ 
